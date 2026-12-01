@@ -237,7 +237,7 @@ export default function NouliCase() {
   return (
     <CaseShell
       title="Nouli"
-      next={{ label: "Inbazz Creator", href: "/case/inbazz-creator" }}
+      next={{ label: "Smallyard", href: "/case/smallyard" }}
       socials={[SOCIALS[0]]}
     >
       <section
