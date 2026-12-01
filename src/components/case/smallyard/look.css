@@ -1,0 +1,297 @@
+/*
+ * O look do Smallyard sobre o kit de ilustração: os tokens do DESIGN.md do
+ * produto (azul do céu, preto e branco, linha fina de 1px, canto reto) e as
+ * peças do painel que as três cenas dividem. Tudo escopado em `.sy`.
+ */
+
+.sy .ss-stage {
+  /* Tinta e superfícies do tema claro */
+  --sy-ink: #0c0e0b;
+  --sy-ink-700: #262a24;
+  --sy-muted: #454a41;
+  --sy-subtle: #686e63;
+  --sy-faint: #a4aa9c;
+  --sy-line: #e2e5dc;
+  --sy-line-quiet: #cfd3c7;
+  --sy-sunken: #f5f6f1;
+  --sy-sky: #1a4ae8;
+  --sy-sky-top: #1238cf;
+  --sy-sky-low: #2f63ee;
+  --sy-sky-wash: #eaf0ff;
+  --sy-sky-on-ink: #a9c8ff;
+  --sy-ok-on-ink: #7cc220;
+  --sy-warning: #7a5200;
+  --sy-warning-soft: #fbf1d2;
+  --sy-term-text: #f2f5ea;
+  --sy-term-muted: #9aa391;
+  --sy-display: var(--font-sy-display), "Funnel Display", system-ui, sans-serif;
+
+  --ss-canvas: var(--sy-sunken);
+  --ss-surface: #fff;
+  --ss-chrome: var(--sy-sunken);
+  --ss-well: var(--sy-sunken);
+  --ss-raised: #fff;
+  --ss-line: var(--sy-line);
+  --ss-line-faint: #eceee7;
+  --ss-text-strong: var(--sy-ink);
+  --ss-text: var(--sy-muted);
+  --ss-text-faint: var(--sy-subtle);
+  --ss-icon: var(--sy-muted);
+  --ss-icon-faint: var(--sy-faint);
+  --ss-ink-1: #f1f2ed;
+  --ss-ink-2: #e9ebe4;
+  --ss-ink-3: #e2e5dc;
+  --ss-ink-4: #cfd3c7;
+  --ss-ink-5: #b6bbad;
+  --ss-fill: #e2e5dc;
+  --ss-accent: var(--sy-sky);
+  --ss-accent-soft: var(--sy-sky-wash);
+  --ss-accent-text: var(--sy-sky-top);
+  --ss-accent-2: var(--sy-sky-low);
+  --ss-font: var(--font-sy-sans), "Funnel Sans", system-ui, sans-serif;
+  --ss-mono: var(--font-sy-mono), "Atkinson Hyperlegible Mono", ui-monospace,
+    monospace;
+  --ss-radius-sm: 0px;
+  --ss-radius-md: 0px;
+  --ss-radius-lg: 0px;
+  --ss-radius-window: 5px;
+  --ss-control: 32px;
+  --ss-row: 26px;
+  --ss-term-bg: #0c0e0b;
+  --ss-term-path: var(--sy-sky-on-ink);
+  --ss-term-sigil: var(--sy-sky-on-ink);
+  --ss-term-ok: var(--sy-ok-on-ink);
+  --ss-term-dim: var(--sy-term-muted);
+  --ss-shadow-window: 0 0 0 1px rgb(12 14 11 / 0.1),
+    0 18px 40px -18px rgb(6 18 70 / 0.55);
+  --ss-shadow-hero: 0 0 0 1px rgb(12 14 11 / 0.12),
+    0 28px 60px -20px rgb(6 18 70 / 0.6);
+  --ss-shadow-satellite: 0 0 0 1px rgb(12 14 11 / 0.08),
+    0 16px 34px -12px rgb(6 18 70 / 0.5);
+  --ss-shadow-float: 0 0 0 1px rgb(12 14 11 / 0.14),
+    0 20px 40px -16px rgb(12 14 11 / 0.4);
+
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    var(--sy-sky-top) 0%,
+    var(--sy-sky) 46%,
+    var(--sy-sky-low) 100%
+  );
+}
+
+/* A grama do produto, pintada pelo motor dele e guardada em duas camadas: as
+   colinas do fundo atrás da janela e a da frente por cima do pé dela. */
+.sy .sy-grass {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  pointer-events: none;
+}
+.sy .sy-grass--back {
+  bottom: 0;
+  aspect-ratio: 1120 / 360;
+  background-image: url("/images/smallyard/grama-fundo.webp");
+  background-position: center bottom;
+}
+.sy .sy-grass--front {
+  z-index: 6;
+  bottom: var(--sy-grass-drop, -22%);
+  aspect-ratio: 1120 / 200;
+  background-image: url("/images/smallyard/grama-frente.webp");
+  background-position: center bottom;
+}
+
+/* A marca é texto: Funnel Display pesada, bem fechada. */
+.sy .sy-wordmark {
+  font-family: var(--sy-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  color: var(--sy-ink);
+}
+
+.sy .sy-mono {
+  font-family: var(--ss-mono);
+}
+
+/* Rótulo de grupo do painel: mono, caixa alta, espaçado. */
+.sy .sy-eyebrow {
+  font-family: var(--ss-mono);
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sy-subtle);
+}
+
+/* O painel dentro da janela do navegador: trilho afundado e folha branca. */
+.sy .sy-panel {
+  display: grid;
+  height: 100%;
+  background: var(--sy-sunken);
+}
+.sy .sy-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 12px;
+}
+.sy .sy-workspace {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border: 1px solid var(--sy-line);
+  background: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--sy-ink);
+  white-space: nowrap;
+}
+.sy .sy-nav {
+  display: grid;
+  gap: 2px;
+}
+.sy .sy-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--sy-muted);
+}
+.sy .sy-nav-item[data-active] {
+  background: var(--sy-ink);
+  color: #fff;
+}
+.sy .sy-sheet {
+  min-width: 0;
+  border: 1px solid var(--sy-line);
+  border-bottom: 0;
+  background: #fff;
+}
+
+/* Título de página e de bloco: Funnel Display leve. */
+.sy .sy-title {
+  font-family: var(--sy-display);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--sy-ink);
+}
+
+/* O endereço do app, objeto de primeira classe: caixa com o ponto azul, o
+   nome em mono forte e o domínio apagado. */
+.sy .sy-address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--sy-line);
+  background: #fff;
+  font-family: var(--ss-mono);
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--sy-subtle);
+  white-space: nowrap;
+}
+.sy .sy-address b {
+  font-weight: 500;
+  color: var(--sy-ink);
+}
+.sy .sy-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sy-sky);
+}
+
+/* Etiquetas de versão: a neutra tem só a linha; a "no ar" é o azul do céu. */
+.sy .ss-badge.sy-tag {
+  height: 20px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--sy-line-quiet);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--sy-ink);
+}
+.sy .ss-badge.sy-tag[data-live] {
+  background: var(--sy-sky);
+  box-shadow: none;
+  color: #fff;
+}
+.sy .ss-badge.sy-tag[data-live] .ss-badge__dot {
+  background: #fff;
+}
+
+/* Botão do produto: preto e reto. */
+.sy .ss-button[data-variant="primary"] {
+  background: var(--sy-ink);
+}
+.sy .ss-button[data-variant="primary"][data-hover] {
+  background: var(--sy-ink-700);
+}
+.sy .ss-button {
+  box-shadow: inset 0 0 0 1px var(--sy-line-quiet);
+}
+.sy .ss-button[data-variant="primary"] {
+  box-shadow: none;
+}
+
+/* O terminal do produto: preto, mono, com a coluna de quem fala à esquerda.
+   O kit define o fundo na própria janela, então o token entra nela. */
+.sy .ss-window[data-chrome="terminal"] {
+  --ss-term-bg: #0c0e0b;
+}
+
+.sy .sy-term {
+  display: grid;
+  gap: 12px;
+  white-space: normal;
+  font-family: var(--ss-mono);
+  color: var(--sy-term-text);
+}
+.sy .sy-turn {
+  display: grid;
+  grid-template-columns: var(--sy-who, 44px) minmax(0, 1fr);
+  column-gap: 10px;
+}
+.sy .sy-who {
+  font-size: 9px;
+  line-height: inherit;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sy-term-muted);
+}
+.sy .sy-lines {
+  display: grid;
+  min-width: 0;
+}
+.sy .sy-line {
+  min-height: 1lh;
+  overflow-wrap: anywhere;
+}
+.sy .sy-line[data-dim] {
+  color: var(--sy-term-muted);
+}
+.sy .sy-prompt {
+  color: var(--sy-sky-on-ink);
+}
+.sy .sy-url {
+  color: var(--sy-sky-on-ink);
+  white-space: nowrap;
+}
+.sy .sy-said {
+  font-family: var(--ss-font);
+  color: #fff;
+}
