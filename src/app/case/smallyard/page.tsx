@@ -18,6 +18,7 @@ import { AgentPublish } from "@/components/case/smallyard/agent-publish";
 import { CliJson } from "@/components/case/smallyard/cli-json";
 import { Figure } from "@/components/case/smallyard/figure";
 import { PanelRollback } from "@/components/case/smallyard/panel-rollback";
+import { PeopleRoles } from "@/components/case/smallyard/people-roles";
 import { T } from "@/components/portfolio/t";
 
 const title = "Smallyard — Filipe Vieira";
@@ -54,8 +55,8 @@ const BUILT_IN = [
     mark: "02",
     text: (
       <T
-        pt="Permissões. O dono decide, por e-mail, quem entra e quem publica: dono, editor ou leitor."
-        en="Permissions. The owner decides, by email, who gets in and who ships: owner, editor or viewer."
+        pt="Permissões. O workspace é a conta do time, e cada pessoa tem um papel nele: quem cuida de tudo, quem publica, quem só usa."
+        en="Permissions. The workspace is the team's account, and each person has a role in it: who runs it, who ships, who only uses."
       />
     ),
   },
@@ -127,30 +128,80 @@ const DONTS = [
   },
 ];
 
-const ROLES = [
+const ROLE_NAMES = [
+  <T key="owner" pt="Dono" en="Owner" />,
+  "Admin",
+  "Editor",
+  <T key="viewer" pt="Leitor" en="Viewer" />,
+  <T key="billing" pt="Financeiro" en="Billing" />,
+];
+
+/** No celular a tabela vira lista: cada papel com a frase que o painel usa. */
+const ROLE_NOTES = [
+  <T
+    key="owner"
+    pt="Cuida de tudo, inclusive da cobrança."
+    en="Runs everything, including billing."
+  />,
+  <T
+    key="admin"
+    pt="Cuida dos apps e das pessoas. Vê a cobrança."
+    en="Handles the apps and the people. Sees billing."
+  />,
+  <T
+    key="editor"
+    pt="Cria apps e publica em todos os apps do workspace."
+    en="Creates apps and publishes to every app in the workspace."
+  />,
+  <T
+    key="viewer"
+    pt="Abre os apps do workspace, sem publicar."
+    en="Opens the workspace's apps, without publishing."
+  />,
+  <T
+    key="billing"
+    pt="Cuida do plano e da fatura. Não abre os apps."
+    en="Handles the plan and the invoice. Doesn't open the apps."
+  />,
+];
+
+/** Cada linha na ordem de ROLE_NAMES: pode, não pode, ou uma ressalva. */
+const ROLES: { what: ReactNode; can: (boolean | ReactNode)[] }[] = [
   {
-    what: <T pt="Usar o app" en="Use the app" />,
-    can: [true, true, true],
+    what: <T pt="Abrir os apps do workspace" en="Open the workspace's apps" />,
+    can: [true, true, true, true, false],
   },
   {
-    what: (
-      <T pt="Publicar versão e voltar" en="Ship a version and roll back" />
-    ),
-    can: [true, true, false],
-  },
-  {
-    what: <T pt="Compartilhar" en="Share" />,
-    can: [true, false, false],
+    what: <T pt="Criar app e publicar" en="Create apps and ship" />,
+    can: [true, true, true, false, false],
   },
   {
     what: (
       <T pt="Segredos e hosts de saída" en="Secrets and egress hosts" />
     ),
-    can: [true, false, false],
+    can: [
+      true,
+      true,
+      <T key="own" pt="nos seus apps" en="in their own apps" />,
+      false,
+      false,
+    ],
   },
   {
-    what: <T pt="Apagar o app" en="Delete the app" />,
-    can: [true, false, false],
+    what: (
+      <T pt="Convidar pessoas e trocar papel" en="Invite people and change roles" />
+    ),
+    can: [true, true, false, false, false],
+  },
+  {
+    what: <T pt="Assinar e trocar o plano" en="Subscribe and change the plan" />,
+    can: [true, <T key="see" pt="só vê" en="view only" />, false, false, true],
+  },
+  {
+    what: (
+      <T pt="Transferir o workspace" en="Transfer the workspace" />
+    ),
+    can: [true, false, false, false, false],
   },
 ];
 
@@ -216,8 +267,8 @@ const DETAILS = [
     heading: <T pt="Sessão de 15 minutos" en="A 15-minute session" />,
     text: (
       <T
-        pt="A sessão de cada app é um token assinado que vale 15 minutos e é renovado conferindo o acesso de novo. O caminho quente não consulta banco, e um acesso retirado deixa de valer em até 15 minutos."
-        en="Each app's session is a signed token valid for 15 minutes, renewed by checking access again. The hot path never hits a database, and a removed access stops working within 15 minutes."
+        pt="A sessão de cada app é um token assinado que vale 15 minutos. Na renovação a plataforma confere o acesso de novo, e é aí que entram o papel no workspace e os convites. O caminho quente não consulta banco, e um acesso retirado deixa de valer em até 15 minutos."
+        en="Each app's session is a signed token valid for 15 minutes. On renewal the platform checks access again, and that's where the workspace role and the invites come in. The hot path never hits a database, and a removed access stops working within 15 minutes."
       />
     ),
   },
@@ -296,11 +347,11 @@ const OUTCOMES = [
     text: <T pt="comando para publicar" en="command to ship" />,
   },
   {
-    figure: "3",
+    figure: "5",
     text: (
       <T
-        pt="papéis: dono, editor e leitor"
-        en="roles: owner, editor and viewer"
+        pt="papéis no workspace, do Dono ao Financeiro"
+        en="workspace roles, from Owner to Billing"
       />
     ),
   },
@@ -381,7 +432,7 @@ export default function SmallyardCase() {
         <CaseVideo
           src="/videos/smallyard/publicar-um-app.mp4"
           poster="/videos/smallyard/publicar-um-app-poster.webp"
-          label="Vídeo de 30 segundos do Smallyard: o agente publica um app pelo terminal, compartilha com um e-mail, e o colega entra com a conta Google"
+          label="Vídeo de 30 segundos do Smallyard: o agente publica um app pelo terminal no workspace do time, compartilha com um e-mail, e o colega entra com a conta Google"
           width={1920}
           height={1080}
         />
@@ -465,8 +516,8 @@ export default function SmallyardCase() {
             <ul className="m-0 mt-5 grid list-none gap-2.5 p-0 text-sm leading-[1.55] text-[#D6D6D6]">
               <li>
                 <T
-                  pt="Todo app nasce privado: só o dono entra até compartilhar"
-                  en="Every app starts private: only the owner gets in until it's shared"
+                  pt="Todo app nasce atrás de login: só as pessoas do workspace entram até você compartilhar com mais alguém"
+                  en="Every app starts behind login: only the people in the workspace get in until you share it with someone else"
                 />
               </li>
               <li>
@@ -531,10 +582,12 @@ export default function SmallyardCase() {
                   Você diz “publica isso”. O agente roda{" "}
                   <Code>npx smallyard deploy</Code>, que empacota o projeto,
                   envia e devolve um endereço em{" "}
-                  <Code>nome.smallyard.cloud</Code>. Publicar de novo mantém o
-                  endereço e sobe a versão. A CLI funciona com Claude Code,
-                  Codex e Cursor, e <Code>smallyard init --agent</Code> escreve
-                  o mesmo guia para os três.
+                  <Code>nome.smallyard.cloud</Code>. A saída diz em qual
+                  workspace publicou. Um app novo nasce no workspace padrão, que{" "}
+                  <Code>smallyard workspace use</Code> troca, e publicar de novo
+                  mantém o endereço e sobe a versão. A CLI funciona com Claude
+                  Code, Codex e Cursor, e <Code>smallyard init --agent</Code>{" "}
+                  escreve o mesmo guia para os três.
                 </>
               }
               en={
@@ -542,9 +595,11 @@ export default function SmallyardCase() {
                   You say “ship this”. The agent runs{" "}
                   <Code>npx smallyard deploy</Code>, which bundles the project,
                   uploads it and returns an address at{" "}
-                  <Code>name.smallyard.cloud</Code>. Ship again and the address
-                  stays while the version goes up. The CLI works with Claude
-                  Code, Codex and Cursor, and{" "}
+                  <Code>name.smallyard.cloud</Code>. The output says which
+                  workspace it shipped to. A new app is born in the default
+                  workspace, which <Code>smallyard workspace use</Code> changes,
+                  and shipping again keeps the address while the version goes
+                  up. The CLI works with Claude Code, Codex and Cursor, and{" "}
                   <Code>smallyard init --agent</Code> writes the same guide for
                   all three.
                 </>
@@ -553,7 +608,7 @@ export default function SmallyardCase() {
           </p>
         </div>
         <div data-reveal="" className="mt-[clamp(28px,4vw,48px)]">
-          <Figure id="fig-agente" label="Ilustração animada: no terminal, a pessoa pede ao agente para publicar; o agente roda npx smallyard deploy e recebe o endereço relatorio-vendas.smallyard.cloud; a ficha do app aparece na lista do painel e, depois de compartilhar com ana@empresa.com, passa a mostrar duas pessoas">
+          <Figure id="fig-agente" label="Ilustração animada: no terminal, a pessoa pede ao agente para publicar; o agente roda npx smallyard deploy e recebe o endereço relatorio-vendas.smallyard.cloud, publicado no workspace Acme; a ficha do app aparece em Apps de Acme no painel e, depois de compartilhar com ana@empresa.com, passa a mostrar duas pessoas">
             <AgentPublish />
           </Figure>
         </div>
@@ -612,7 +667,9 @@ export default function SmallyardCase() {
           title={
             <T pt="04 · Você decide quem entra" en="04 · You decide who gets in" />
           }
-          aside={<T pt="Painel · três papéis" en="Panel · three roles" />}
+          aside={
+            <T pt="Painel · workspace e papéis" en="Panel · workspace and roles" />
+          }
         />
         <div
           data-grid=""
@@ -624,8 +681,8 @@ export default function SmallyardCase() {
             className="display col-start-1 col-end-7 m-0 text-[clamp(19px,2vw,28px)] leading-[1.32] tracking-[-0.025em] text-[#F5F5F5] text-pretty"
           >
             <T
-              pt="O link do app é o objeto que circula. Copiar o endereço e mandar para alguém é a ação mais comum do painel."
-              en="The app's link is the object that travels. Copying the address and sending it to someone is the most common action in the panel."
+              pt="O workspace é a conta do time: os apps, as pessoas e o plano moram nele. Cada pessoa tem um papel, e o time publica junto."
+              en="The workspace is the team's account: the apps, the people and the plan live in it. Each person has a role, and the team ships together."
             />
           </p>
           <p
@@ -634,8 +691,8 @@ export default function SmallyardCase() {
             className={`col-start-8 col-end-13 m-0 ${body}`}
           >
             <T
-              pt="Compartilhar é dizer um e-mail e um papel, pelo painel ou ao agente. Quem recebe abre o link e entra com a conta Google, sem criar senha. O papel também chega ao app num cabeçalho, para o código decidir o que cada pessoa vê lá dentro."
-              en="Sharing means giving an email and a role, in the panel or to the agent. The person opens the link and signs in with a Google account, with no password to create. The role reaches the app in a header too, so the code decides what each person sees inside."
+              pt="Quem é Editor ou Leitor abre os apps do workspace sem convite um a um. Para alguém de fora, o caminho continua sendo o de um documento: você compartilha um app só, por e-mail, e ele aparece para a pessoa em “Compartilhados comigo”. Ela usa o app, mas não entra no time, e o app não conta no plano dela. Nos dois casos, quem chega entra com a conta Google, sem criar senha."
+              en="An Editor or a Viewer opens the workspace's apps without one invite per app. For someone outside, the path is still the one of a doc: you share a single app, by email, and it shows up for that person under “Shared with me”. They use the app, but they don't join the team, and the app doesn't count against their plan. Either way, whoever arrives signs in with a Google account, with no password to create."
             />
           </p>
         </div>
@@ -643,30 +700,60 @@ export default function SmallyardCase() {
           <CaseVideo
             src="/videos/smallyard/painel-compartilhar.mp4"
             poster="/videos/smallyard/painel-compartilhar-poster.webp"
-            label="Vídeo de 13 segundos do painel do Smallyard: a lista de apps, a página de um app com o endereço dele e a aba Compartilhar, onde um e-mail ganha o papel de leitor"
+            label="Vídeo de 13 segundos do painel do Smallyard: os apps do workspace Acme, a página de um app com o endereço dele e a aba Compartilhar, com o interruptor Visível para o workspace, as pessoas que entram pelo workspace e os convidados só daquele app"
             width={1920}
             height={1080}
           />
         </div>
         <div
+          data-grid=""
+          className="grid grid-cols-12 items-start gap-[clamp(20px,2.4vw,40px)] pt-[clamp(28px,4vw,48px)]"
+        >
+          <div data-span="" data-reveal="" className="col-start-1 col-end-6">
+            <h3 className="m-0 text-[clamp(20px,2.2vw,30px)] leading-[1.1] font-medium tracking-[-0.03em]">
+              <T
+                pt="Um papel no workspace, o mesmo cabeçalho no app"
+                en="A role in the workspace, the same header in the app"
+              />
+            </h3>
+            <p className={`mt-4 mb-0 max-w-[54ch] ${body}`}>
+              <T
+                pt="O papel no workspace vale para todos os apps dele. Num app, vale o maior entre três: o que vem do workspace, ser responsável pelo app e o convite direto. O app continua recebendo só dono, editor ou leitor num cabeçalho, então o código dos apps não mudou quando os workspaces entraram."
+                en="The workspace role applies to every app in it. In one app, the highest of three wins: what comes from the workspace, being the app's owner and the direct invite. The app still receives only owner, editor or viewer in a header, so the apps' code didn't change when workspaces arrived."
+              />
+            </p>
+            <p className={`mt-5 mb-0 max-w-[54ch] ${body}`}>
+              <T
+                pt="Publicar no app de um colega não dá acesso aos segredos dele. Liberar host novo de saída e mexer no cofre continuam com quem é responsável pelo app e com quem administra o workspace."
+                en="Shipping to a teammate's app gives no access to its secrets. Allowing a new egress host and touching the vault stay with the app's owner and with whoever administers the workspace."
+              />
+            </p>
+          </div>
+          <div data-span="" data-reveal="" className="col-start-6 col-end-13">
+            <Figure id="fig-pessoas" label="Ilustração animada: na tela Pessoas de Acme, o Dono digita bia@empresa.com, abre o menu de papel, escolhe Editor e convida; a pessoa entra na lista como Editor, marcada como ainda não entrou, e a conta sobe para 3 de 10 pessoas">
+              <PeopleRoles />
+            </Figure>
+          </div>
+        </div>
+        <div
           data-reveal=""
-          className="mt-[clamp(28px,4vw,48px)] overflow-hidden rounded-lg border border-[#262626]"
+          className="mt-[clamp(28px,4vw,48px)] hidden overflow-hidden rounded-lg border border-[#262626] min-[901px]:block"
         >
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="bg-[#1D1D1D] text-[11px] tracking-[0.08em] uppercase text-[#6B6B6B]">
                 <th scope="col" className="px-[clamp(12px,1.6vw,24px)] py-3.5 font-normal">
-                  <T pt="O que pode" en="What they can do" />
+                  <T pt="No workspace" en="In the workspace" />
                 </th>
-                <th scope="col" className="px-2 py-3.5 text-center font-normal">
-                  <T pt="Dono" en="Owner" />
-                </th>
-                <th scope="col" className="px-2 py-3.5 text-center font-normal">
-                  Editor
-                </th>
-                <th scope="col" className="px-2 py-3.5 text-center font-normal">
-                  <T pt="Leitor" en="Viewer" />
-                </th>
+                {ROLE_NAMES.map((name, index) => (
+                  <th
+                    key={index}
+                    scope="col"
+                    className="px-2 py-3.5 text-center font-normal"
+                  >
+                    {name}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
@@ -681,12 +768,14 @@ export default function SmallyardCase() {
                   {role.can.map((can, column) => (
                     <td
                       key={column}
-                      className={`w-[18%] px-2 py-3.5 text-center ${can ? "text-[#F5F5F5]" : "text-[#565656]"}`}
+                      className={`w-[13%] px-2 py-3.5 text-center ${can === false ? "text-[#565656]" : can === true ? "text-[#F5F5F5]" : "text-[#A3A3A3]"}`}
                     >
-                      {can ? (
+                      {can === true ? (
                         <T pt="pode" en="yes" />
-                      ) : (
+                      ) : can === false ? (
                         <T pt="não" en="no" />
+                      ) : (
+                        can
                       )}
                     </td>
                   ))}
@@ -695,6 +784,30 @@ export default function SmallyardCase() {
             </tbody>
           </table>
         </div>
+        <ul
+          data-reveal=""
+          className="m-0 mt-[clamp(28px,4vw,48px)] grid list-none gap-px overflow-hidden rounded-lg border border-[#262626] bg-[#262626] p-0 min-[901px]:hidden"
+        >
+          {ROLE_NOTES.map((role, index) => (
+            <li key={index} className="bg-[#1D1D1D] px-4 py-3.5">
+              <div className="text-sm font-medium text-[#F5F5F5]">
+                {ROLE_NAMES[index]}
+              </div>
+              <p className="mt-1 mb-0 text-sm leading-[1.55] text-[#8C8C8C]">
+                {role}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p
+          data-reveal=""
+          className="mt-4 mb-0 text-[13px] leading-[1.6] text-[#8C8C8C]"
+        >
+          <T
+            pt="Dono, Editor e Leitor existem em todo workspace. Admin e Financeiro são do plano Time."
+            en="Owner, Editor and Viewer exist in every workspace. Admin and Billing come with the Team plan."
+          />
+        </p>
         <div
           data-grid=""
           className="grid grid-cols-12 items-start gap-[clamp(20px,2.4vw,40px)] pt-[clamp(28px,4vw,48px)]"
@@ -917,6 +1030,12 @@ export default function SmallyardCase() {
           <T
             pt="Um agente coordena, e os outros cuidam de código, segurança, design e texto. O que mantém isso de pé é a escrita. Specs numeradas dizem o que construir e em que ordem, e cada uma tem checkpoints com um comando ou uma evidência para conferir. Todo trabalho entra por pull request, revisado antes do merge, com o CI rodando lint, tipos, build e testes. Cada decisão minha fica registrada na spec, com a data."
             en="One agent coordinates, and the others handle code, security, design and copy. What holds it together is writing. Numbered specs say what to build and in what order, and each has checkpoints with a command or a piece of evidence to check. All work comes in through pull requests, reviewed before merging, with CI running lint, types, build and tests. Each decision of mine is recorded in the spec, with its date."
+          />
+        </p>
+        <p className={`mt-5 mb-0 max-w-[62ch] ${body}`}>
+          <T
+            pt="Os workspaces são um exemplo. A confusão apareceu no uso: o painel misturava o que era meu com o que tinham compartilhado comigo. Isso virou uma spec com cada decisão e a alternativa rejeitada, depois um protótipo navegável com dados de exemplo, e entrou em fases pequenas. A primeira mexeu só no painel, sem tabela nem API nova."
+            en="Workspaces are an example. The confusion showed up in use: the panel mixed what was mine with what others had shared with me. That became a spec with each decision and the rejected alternative, then a clickable prototype with sample data, and it shipped in small phases. The first one touched only the panel, with no new table or API."
           />
         </p>
         <p className={`mt-5 mb-0 max-w-[62ch] ${body}`}>

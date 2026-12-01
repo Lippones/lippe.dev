@@ -143,10 +143,10 @@
 
 .ap .ap-term {
   position: absolute;
-  top: 150px;
+  top: 192px;
   left: 40px;
   width: 564px;
-  height: 520px;
+  height: 480px;
   box-shadow: var(--ss-shadow-hero);
 }
 
