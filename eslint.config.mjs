@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Fontes do design e scripts de verificacao pixel-a-pixel: nao sao app.
     ".design-src/**",
+    // Kit de ilustração de terceiros (MIT), usado nas cenas do case Smallyard.
+    "src/components/stageshow/kit/**",
   ]),
 ]);
 
