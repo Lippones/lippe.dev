@@ -1,0 +1,88 @@
+/*
+ * O terminal da CLI: uma janela só, com um respiro de cada lado do céu e o pé
+ * por baixo da grama.
+ */
+
+.cj .cj-term {
+  position: absolute;
+  top: 40px;
+  left: 48px;
+  width: 624px;
+  height: 376px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.cj .cj-term .ss-term {
+  padding: 6px 20px 20px;
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.cj .cj-out {
+  gap: 10px;
+}
+
+.cj .cj-json {
+  display: grid;
+  color: var(--sy-term-muted);
+}
+
+.cj .cj-exit {
+  display: grid;
+}
+
+/* O recuo do JSON: a linha que quebra continua alinhada com o valor. */
+.cj .cj-1 {
+  padding-left: 2ch;
+}
+.cj .cj-2 {
+  padding-left: 6ch;
+  text-indent: -2ch;
+}
+
+.cj .cj-key {
+  color: var(--sy-term-muted);
+}
+.cj .cj-code {
+  color: var(--sy-sky-on-ink);
+}
+.cj .cj-text {
+  color: var(--sy-term-muted);
+}
+.cj .cj-hint {
+  color: var(--sy-term-text);
+}
+
+.cj .ss-stage {
+  --sy-grass-drop: -6%;
+}
+
+.cj .ss-stage[data-layout="compact"] {
+  --sy-grass-drop: -9%;
+}
+.cj .ss-stage[data-layout="compact"] .sy-grass--back {
+  width: 200%;
+  left: -50%;
+}
+.cj .ss-stage[data-layout="compact"] .sy-grass--front {
+  width: 220%;
+  left: -20%;
+}
+.cj .ss-stage[data-layout="compact"] .cj-term {
+  top: 16px;
+  left: 16px;
+  width: 326px;
+  height: 404px;
+}
+.cj .ss-stage[data-layout="compact"] .cj-term .ss-term {
+  padding: 2px 14px 14px;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.cj .ss-stage[data-layout="compact"] .cj-1 {
+  padding-left: 1ch;
+}
+.cj .ss-stage[data-layout="compact"] .cj-2 {
+  padding-left: 3ch;
+  text-indent: -1ch;
+}

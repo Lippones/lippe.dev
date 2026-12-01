@@ -51,6 +51,22 @@ export const PROJECTS: readonly Project[] = [
       poster: "/videos/nouli/logo-loop-poster.webp",
     },
   },
+  {
+    num: "05",
+    name: "Smallyard",
+    href: "/case/smallyard",
+    external: false,
+    stack: "Workers · Hono · TS",
+    blurb: {
+      pt: "Produto próprio: o agente de IA publica a ferramenta interna e ela já sai com login, permissões e cofre de segredos.",
+      en: "Own product: the AI agent ships the internal tool and it comes with login, permissions and a secrets vault.",
+    },
+    peek: { pt: "caso de estudo", en: "case study" },
+    peekMedia: {
+      video: "/videos/smallyard/assinatura-loop.mp4",
+      poster: "/videos/smallyard/assinatura-loop-poster.webp",
+    },
+  },
 ] as const;
 
 export const SOCIALS = [

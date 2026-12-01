@@ -1,0 +1,221 @@
+/*
+ * O agente publica: o painel ao fundo, sangrando à direita e por baixo da
+ * grama; o terminal na frente, com a borda direita na linha do trilho do
+ * painel. No celular, só o terminal e a ficha que ele produz.
+ */
+
+.ap .ap-panel {
+  position: absolute;
+  top: 40px;
+  left: 464px;
+  width: 800px;
+  height: 640px;
+  box-shadow: var(--ss-shadow-window);
+}
+
+.ap .sy-panel {
+  grid-template-columns: 140px minmax(0, 1fr);
+}
+
+.ap .ap-sheet {
+  margin-top: 10px;
+  padding: 20px 22px 0;
+}
+
+.ap .ap-heading {
+  font-size: 28px;
+}
+
+.ap .ap-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ap .ap-col {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+/* A ficha nova abre o espaço dela junto com o respiro até a seguinte. */
+.ap .ap-col > .ss-collapse {
+  margin-bottom: -12px;
+}
+.ap .ap-slot {
+  padding-bottom: 12px;
+}
+
+.ap .sy-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--sy-line);
+  background: #fff;
+}
+
+.ap .sy-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 22px;
+}
+
+.ap .sy-card-name {
+  font-size: 18px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.ap .sy-card-owner {
+  margin-top: -5px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--sy-subtle);
+  white-space: nowrap;
+}
+
+.ap .sy-card-owner-bar {
+  margin: -2px 0 4px;
+}
+
+.ap .sy-card .sy-address {
+  font-size: 10.5px;
+}
+
+.ap .sy-address-copy {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  color: var(--sy-subtle);
+}
+
+.ap .sy-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 18px;
+  padding-top: 8px;
+  border-top: 1px solid var(--sy-line);
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--sy-muted);
+  white-space: nowrap;
+}
+
+.ap .sy-card-when {
+  margin-left: auto;
+  color: var(--sy-subtle);
+}
+
+.ap .sy-pile {
+  display: flex;
+  align-items: center;
+}
+
+/* O dono é o disco preto do produto; cada pessoa tem o tom dela. */
+.ap .ss-avatar.sy-me,
+.sy .ss-avatar.sy-me {
+  background: var(--sy-ink);
+  color: #fff;
+}
+.ap .ss-avatar.sy-ana {
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
+/* Quem ganhou acesso entra na pilha abrindo o próprio espaço. */
+.ap .sy-joined {
+  display: flex;
+  width: 0;
+  opacity: 0;
+  transition:
+    width 0.4s cubic-bezier(0.45, 0, 0.1, 1),
+    margin-left 0.4s cubic-bezier(0.45, 0, 0.1, 1),
+    opacity 0.3s ease 0.1s;
+}
+.ap .sy-joined[data-on] {
+  width: 18px;
+  margin-left: -3px;
+  opacity: 1;
+}
+
+.ap .ap-term {
+  position: absolute;
+  top: 150px;
+  left: 40px;
+  width: 564px;
+  height: 520px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.ap .ap-term .ss-term {
+  padding: 6px 18px 18px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ap .sy-said {
+  font-size: 13px;
+}
+
+/* A grama da frente cobre o pé das duas janelas. */
+.ap .ss-stage {
+  --sy-grass-drop: -10.5%;
+}
+
+/* Celular: o terminal ocupa a largura e a ficha pousa sobre o pé dele, meio
+   dentro e meio fora, com a grama por baixo. */
+.ap .ss-stage[data-layout="compact"] {
+  --sy-grass-drop: -12%;
+}
+.ap .ss-stage[data-layout="compact"] .sy-grass--back {
+  width: 200%;
+  left: -50%;
+}
+.ap .ss-stage[data-layout="compact"] .sy-grass--front {
+  width: 220%;
+  left: -20%;
+}
+.ap .ss-stage[data-layout="compact"] .ap-term {
+  top: 16px;
+  left: 16px;
+  width: 326px;
+  height: 460px;
+}
+.ap .ss-stage[data-layout="compact"] .ap-term .ss-term {
+  padding: 2px 14px 14px;
+  font-size: 11px;
+}
+.ap .ss-stage[data-layout="compact"] .sy-said {
+  font-size: 12px;
+}
+.ap .ss-stage[data-layout="compact"] .sy-who {
+  font-size: 10.5px;
+}
+.ap .ss-stage[data-layout="compact"] .sy-turn {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ap .ss-stage[data-layout="compact"] .sy-term {
+  gap: 8px;
+}
+
+.ap .ap-float {
+  position: absolute;
+  z-index: 4;
+  top: 246px;
+  left: 28px;
+  width: 302px;
+  opacity: 0;
+  translate: 0 -14px;
+  will-change: translate;
+  box-shadow: var(--ss-shadow-satellite);
+  transition:
+    opacity 0.18s ease,
+    translate 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.ap .ap-float[data-on] {
+  opacity: 1;
+  translate: 0 0;
+}

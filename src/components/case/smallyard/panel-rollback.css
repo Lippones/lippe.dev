@@ -1,0 +1,269 @@
+/*
+ * Voltar versão: a página do app numa janela do navegador, com um respiro de
+ * cada lado do céu e o pé por baixo da grama. O diálogo abre no centro da
+ * janela e o aviso sobe no canto, como no painel.
+ */
+
+.pr .pr-window {
+  position: absolute;
+  top: 36px;
+  left: 44px;
+  width: 632px;
+  height: 540px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.pr .pr-window .ss-window__body {
+  position: relative;
+}
+
+.pr .pr-page {
+  height: 100%;
+  padding: 18px 22px 0;
+  background: #fff;
+}
+
+/* O bloco de céu do app: o nome e o endereço dele. */
+.pr .pr-hero {
+  display: grid;
+  gap: 12px;
+  padding: 16px 16px 14px;
+  background: linear-gradient(
+    180deg,
+    var(--sy-sky-top) 0%,
+    var(--sy-sky) 60%,
+    var(--sy-sky-low) 100%
+  );
+}
+.pr .pr-hero-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pr .pr-name {
+  font-size: 26px;
+  color: #fff;
+  white-space: nowrap;
+}
+.pr .ss-badge.pr-live {
+  background: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--sy-sky-top);
+}
+.pr .ss-badge.pr-live .ss-badge__dot {
+  background: var(--sy-sky);
+}
+.pr .pr-hero .sy-address {
+  border-color: transparent;
+}
+
+.pr .pr-tabs {
+  display: flex;
+  gap: 22px;
+  margin-top: 14px;
+  border-bottom: 1px solid var(--sy-line);
+  font-size: 9.5px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sy-subtle);
+}
+.pr .pr-tabs span {
+  padding: 8px 0 9px;
+}
+.pr .pr-tabs span[data-active] {
+  margin-bottom: -1px;
+  border-bottom: 2px solid var(--sy-ink);
+  color: var(--sy-ink);
+}
+
+.pr .pr-heading {
+  margin-top: 16px;
+  font-size: 20px;
+  font-weight: 400;
+}
+.pr .pr-desc {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--sy-muted);
+}
+
+.pr .pr-list {
+  margin-top: 12px;
+  border-top: 1px solid var(--sy-line);
+}
+.pr .pr-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 50px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--sy-line);
+}
+.pr .pr-ver {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--sy-ink);
+}
+.pr .pr-what {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.pr .pr-row[data-filler] .pr-what {
+  gap: 10px;
+}
+.pr .pr-when {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--sy-ink);
+}
+.pr .pr-by {
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--sy-subtle);
+  white-space: nowrap;
+}
+
+/* O véu do diálogo cobre só a página, dentro da janela. */
+.pr .pr-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(12 14 11 / 0.48);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.pr .pr-scrim[data-on] {
+  opacity: 1;
+}
+
+.pr .ss-popover.pr-dialog {
+  top: 168px;
+  left: 176px;
+  width: 368px;
+  padding: 18px;
+}
+.pr .pr-dialog-title {
+  font-size: 20px;
+  font-weight: 400;
+}
+.pr .pr-dialog-text {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--sy-muted);
+}
+.pr .pr-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 10px;
+  background: var(--sy-warning-soft);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--sy-warning);
+}
+.pr .pr-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.pr .ss-toast.pr-toast {
+  position: absolute;
+  z-index: 5;
+  top: 422px;
+  right: 66px;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px 10px 12px;
+  background: var(--sy-ink);
+  box-shadow: var(--ss-shadow-float);
+}
+.pr .pr-toast .ss-toast__icon {
+  margin-top: 1px;
+  color: var(--sy-ok-on-ink);
+  opacity: 1;
+}
+.pr .pr-toast-lines {
+  display: grid;
+  gap: 2px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #c9cfc0;
+}
+.pr .pr-toast-lines b {
+  font-weight: 600;
+  color: #fff;
+}
+
+.pr .pr-rest {
+  position: absolute;
+}
+
+.pr .ss-stage {
+  --sy-grass-drop: -11%;
+}
+
+/* Celular: a mesma página numa janela estreita. */
+.pr .ss-stage[data-layout="compact"] {
+  --sy-grass-drop: -12%;
+}
+.pr .ss-stage[data-layout="compact"] .sy-grass--back {
+  width: 200%;
+  left: -50%;
+}
+.pr .ss-stage[data-layout="compact"] .sy-grass--front {
+  width: 220%;
+  left: -20%;
+}
+.pr .ss-stage[data-layout="compact"] .pr-window {
+  top: 16px;
+  left: 16px;
+  width: 326px;
+  height: 520px;
+}
+.pr .ss-stage[data-layout="compact"] .pr-page {
+  padding: 12px 14px 0;
+}
+.pr .ss-stage[data-layout="compact"] .pr-hero {
+  gap: 10px;
+  padding: 12px 12px 12px;
+}
+.pr .ss-stage[data-layout="compact"] .pr-name {
+  font-size: 20px;
+}
+.pr .ss-stage[data-layout="compact"] .pr-hero-head {
+  gap: 8px;
+}
+.pr .ss-stage[data-layout="compact"] .sy-address {
+  font-size: 10.5px;
+}
+.pr .ss-stage[data-layout="compact"] .pr-tabs {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.pr .ss-stage[data-layout="compact"] .pr-by {
+  font-size: 10px;
+}
+.pr .ss-stage[data-layout="compact"] .pr-row {
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  column-gap: 8px;
+}
+.pr .ss-stage[data-layout="compact"] .ss-popover.pr-dialog {
+  top: 142px;
+  left: 30px;
+  width: 298px;
+  padding: 16px;
+}
+.pr .ss-stage[data-layout="compact"] .ss-toast.pr-toast {
+  top: 390px;
+  right: 30px;
+}

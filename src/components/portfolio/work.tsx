@@ -19,7 +19,7 @@ export function Work() {
           <T pt="Trabalho selecionado" en="Selected work" />
         </h2>
         <span className="text-xs tracking-[0.06em] uppercase text-[#565656]">
-          01 / 04
+          01 / 05
         </span>
       </div>
 
