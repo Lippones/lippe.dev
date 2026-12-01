@@ -38,6 +38,30 @@ const PATHS = {
       <path d="M12 10v4.5M12 17.4v.2" />
     </>
   ),
+  people: (
+    <>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5" />
+      <path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.9c1.7.8 2.7 2.5 3 5.1" />
+    </>
+  ),
+  settings: (
+    <>
+      <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+      <circle cx="16" cy="7" r="2.5" />
+      <circle cx="8" cy="17" r="2.5" />
+    </>
+  ),
+  updown: <path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4" />,
+  chevron: <path d="M6 9l6 6 6-6" />,
+  shared: (
+    <>
+      <circle cx="6" cy="12" r="2.5" />
+      <circle cx="18" cy="6" r="2.5" />
+      <circle cx="18" cy="18" r="2.5" />
+      <path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8" />
+    </>
+  ),
   back: (
     <>
       <path d="M4 9h10a6 6 0 0 1 0 12H9" />

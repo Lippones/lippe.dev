@@ -12,10 +12,11 @@ import { SyIcon } from "./icons";
 import "./look.css";
 import "./agent-publish.css";
 
-// O agente publica pela CLI e a ficha do app aparece no painel. Batidas: o
-// pedido é digitado; o deploy roda linha a linha; sai o endereço; a ficha
-// desce na lista do painel; o segundo pedido compartilha e a ficha ganha uma
-// pessoa. Toca uma vez; o quadro final é o que fica.
+// O agente publica pela CLI e a ficha do app aparece no painel, no workspace
+// do time. Batidas: o pedido é digitado; o deploy roda linha a linha; sai o
+// endereço, com o workspace em que publicou; a ficha desce na lista do painel;
+// o segundo pedido compartilha e a ficha ganha uma pessoa. Toca uma vez; o
+// quadro final é o que fica.
 //
 // As linhas da CLI são as do produto (packages/cli, pt-BR), e as frases do
 // painel são as do catálogo dele.
@@ -225,7 +226,7 @@ function Terminal({ s, compact }: { s: S; compact: boolean }) {
               ) : null}
               {s.deploy >= 4 ? (
                 <div className="sy-line">
-                  Publicado:{" "}
+                  Publicado em acme (Acme):{" "}
                   <span className="sy-url">
                     https://{APP}.smallyard.cloud
                   </span>{" "}
@@ -260,7 +261,8 @@ function Terminal({ s, compact }: { s: S; compact: boolean }) {
               </div>
               {s.share >= 2 ? (
                 <div className="sy-line">
-                  Compartilhado com {EMAIL} (leitor).
+                  Compartilhado com {EMAIL} (leitor). A pessoa recebeu o link
+                  por e-mail.
                 </div>
               ) : null}
             </div>
@@ -314,13 +316,24 @@ export function AgentPublish() {
             <div className="sy-grass sy-grass--back" />
 
             {compact ? null : (
-              <Window url="painel.smallyard.cloud" className="ap-panel">
+              <Window
+                url="painel.smallyard.cloud/w/acme/apps"
+                className="ap-panel"
+              >
                 <div className="sy-panel">
                   <aside className="sy-rail">
                     <span className="sy-wordmark">smallyard</span>
+                    <div className="sy-switch">
+                      <span className="sy-mark">A</span>
+                      <span className="sy-switch-text">
+                        <span className="sy-switch-name">Acme</span>
+                        <span className="sy-switch-role">Dono · Pro</span>
+                      </span>
+                      <SyIcon name="updown" size={13} />
+                    </div>
                   </aside>
                   <div className="sy-sheet ap-sheet">
-                    <div className="sy-title ap-heading">Seus apps</div>
+                    <div className="sy-title ap-heading">Apps de Acme</div>
                     <div className="ap-cards">
                       <div className="ap-col">
                         <Collapse open={s.card} reveal="drop">

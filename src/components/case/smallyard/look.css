@@ -140,18 +140,46 @@
   gap: 14px;
   padding: 16px 12px;
 }
-.sy .sy-workspace {
+/* O seletor de workspace no topo do menu: a marca reta com a inicial (a
+   pessoa é redonda; a conta do time, reta), o nome, o papel e o plano. */
+.sy .sy-switch {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 7px 8px;
   border: 1px solid var(--sy-line);
   background: #fff;
+  color: var(--sy-subtle);
+}
+.sy .sy-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: #d6dbe0;
   font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sy-ink);
+}
+.sy .sy-switch-text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.sy .sy-switch-name {
+  font-size: 11.5px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--sy-ink);
-  white-space: nowrap;
+}
+.sy .sy-switch-role {
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--sy-subtle);
 }
 .sy .sy-nav {
   display: grid;
